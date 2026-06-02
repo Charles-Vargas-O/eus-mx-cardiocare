@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Dashboard</title>
+
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+rel="stylesheet"
+>
+<link rel="stylesheet" href="css/dashboard.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet"
+>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <h2 class="logo">
+    EUS-MX
+    </h2>
+
+    <hr>
+
+    <p>
+    Área de monitoreo
+    </p>
+
+    <p onclick="window.location='pacientes.html'">
+    Mis Pacientes
+    </p>
+    <p
+class="logout-sidebar"
+onclick="cerrarSesion()"
+>
+
+Cerrar sesión
+
+</p>
+
+</div>
+
+<!-- CONTENIDO -->
+
+<div class="dashboard-content">
+
+<div class="dashboard-content-inner">
+
+    <!-- HEADER -->
+
+    <div class="dashboard-top">
+
+        <div>
+
+            <h1 class="dashboard-title">
+            Panel de Monitoreo Cardiológico
+            </h1>
+
+            <p class="dashboard-subtitle">
+
+            👨‍⚕️Medico en sesión: 
+            <span id="doctorNombre">
+            Médico
+            </span>
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- STATS -->
+<div
+id="alertaRiesgo"
+class="alerta-dashboard"
+style="display:none;"
+>
+
+🚨 Atención:
+Pacientes prioritarios detectados.
+
+</div>
+    <div class="stats-grid">
+
+        <div class="dashboard-stat-card">
+
+            <div>
+
+                <h2 id="pacientes">
+                0
+                </h2>
+
+                <p>
+                Total de pacientes en
+                </p>
+                <p>
+                EUS-MX
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-stat-card">
+
+            <div>
+
+                <h2 id="consultas">
+                0
+                </h2>
+
+                <p>
+                Consultas realizadas hoy
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-stat-card">
+
+            <div>
+
+                <h2 id="riesgo">
+                0
+                </h2>
+
+                <p>
+                Pacientes en ALTO RIESGO
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-stat-card">
+
+            <div>
+
+                <h2 id="medicos">
+                0
+                </h2>
+
+                <p>
+                Médicos activos
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+    <!-- PANEL PRINCIPAL -->
+
+    <div class="dashboard-main-grid">
+
+        <!-- ACTIVIDAD -->
+
+        <div class="dashboard-panel">
+
+            <h3>
+            Actividad Clínica
+            </h3>
+
+            <div class="activity-card">
+
+
+                <div>
+
+                    <strong>
+                    Monitoreo activo
+                    </strong>
+
+                    <p>
+                    Seguimiento cardiovascular continuo.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="activity-card">
+
+                
+
+                <div>
+
+                    <strong>
+                    Predicción IA
+                    </strong>
+
+                    <p>
+                    Análisis de pacientes prioritarios.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="activity-card">
+
+
+                <div>
+
+                    <strong>
+                    Expedientes
+                    </strong>
+
+                    <p>
+                    Gestión clínica centralizada.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- GRAFICA -->
+
+        <div class="dashboard-panel">
+
+    <h3>
+    Monitoreo General
+    </h3>
+
+    <div class="chart-container">
+
+        <canvas id="monitorChart"></canvas>
+
+    </div>
+
+</div>
+<!-- PACIENTES PRIORITARIOS -->
+
+<div class="dashboard-panel mt-4">
+
+    <h3>
+    🚨 Pacientes Prioritarios
+    </h3>
+
+    <div id="listaRiesgo">
+
+            <span class="risk-badge medium">
+            MEDIO
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

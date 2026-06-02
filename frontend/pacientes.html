@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Pacientes</title>
+
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+rel="stylesheet"
+>
+
+<link rel="stylesheet" href="css/styles.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+rel="stylesheet"
+>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2 class="logo">
+EUS-MX
+</h2>
+
+<hr>
+
+<p onclick="window.location='dashboard.html'">
+    Área de monitoreo
+</p>
+
+<p class="active-menu">
+    Mis Pacientes
+</p>
+
+</div>
+
+<div class="content">
+
+    <!-- HEADER -->
+
+    <div class="patients-header">
+
+        <div>
+
+            <h1 class="title-pacientes">
+            Pacientes Cardiológicos
+            </h1>
+
+            <p class="doctor-label">
+
+            Médico:
+            <span id="nombreDoctor"></span>
+
+            </p>
+
+        </div>
+
+        <div class="header-actions">
+
+            <div class="search-box">
+
+                <input
+                type="text"
+                id="buscarCurp"
+                placeholder="Buscar por CURP..."
+                class="form-control"
+                />
+
+                <button
+                class="btn btn-eus"
+                onclick="filtrarPacientes()"
+                >
+                Buscar
+                </button>
+
+            </div>
+
+            <button
+            class="btn btn-eus"
+            data-bs-toggle="modal"
+            data-bs-target="#modalPaciente"
+            >
+
+            + Nuevo Paciente
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ESTADISTICAS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <h2 id="totalPacientes">
+            0
+            </h2>
+
+            <p>
+            Pacientes Totales 
+            </p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2 id="consultasHoy">
+            0
+            </h2>
+
+            <p>
+            Consultas Hoy
+            </p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2 id="nuevosPacientes">
+            0
+            </h2>
+
+            <p>
+            Nuevos Pacientes
+            </p>
+
+        </div>
+
+        <div class="stat-card danger-card">
+
+            <h2 id="pacientesRiesgo">
+            0
+            </h2>
+
+            <p>
+            Riesgo Cardíaco
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- FILTROS -->
+
+    <div class="patients-toolbar">
+
+        <div class="filter-buttons">
+
+    <button
+    id="btnTodos"
+    class="filter-btn active-filter"
+    onclick="activarFiltro(this); mostrarTodosPacientes();"
+    >
+    Todos
+    </button>
+
+    <button
+    id="btnRecientes"
+    class="filter-btn"
+    onclick="activarFiltro(this); mostrarRecientes();"
+    >
+    Recientes
+    </button>
+
+    <button
+    id="btnRiesgo"
+    class="filter-btn"
+    onclick="activarFiltro(this); mostrarRiesgo();"
+    >
+    Riesgo
+    </button>
+
+</div>
+
+    </div>
+
+    <!-- PACIENTES -->
+
+    <div
+    id="contenedorPacientes"
+    class="row mt-4"
+    >
+    </div>
+
+    <!-- BOTON -->
+
+    <div class="text-center mt-4">
+
+        <button
+        class="btn btn-outline-dark"
+        id="btnMostrarTodos"
+        onclick="mostrarTodos()"
+        >
+
+        ▼ Ver listado completo
+
+        </button>
+
+    </div>
+
+</div>
+<div
+class="modal fade"
+id="modalPaciente"
+tabindex="-1"
+>
+
+<div class="modal-dialog modal-lg">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5 class="modal-title">
+Nuevo Paciente
+</h5>
+
+<button
+type="button"
+class="btn-close"
+data-bs-dismiss="modal"
+></button>
+
+</div>
+
+<div class="modal-body">
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<input
+type="text"
+id="nombre"
+class="form-control"
+placeholder="Nombre(s)"
+>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<input
+type="text"
+id="apellidoP"
+class="form-control"
+placeholder="Apellido paterno"
+>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<input
+type="text"
+id="apellidoM"
+class="form-control"
+placeholder="Apellido materno"
+>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<input
+type="text"
+id="curpNuevo"
+class="form-control"
+placeholder="CURP"
+>
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<select
+id="sexo"
+class="form-select"
+>
+
+<option>
+Sexo
+</option>
+
+<option>
+M
+</option>
+
+<option>
+F
+</option>
+
+</select>
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<input
+type="text"
+id="sangre"
+class="form-control"
+placeholder="Tipo sangre"
+>
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<input
+type="text"
+id="telefono"
+class="form-control"
+placeholder="Teléfono"
+>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="modal-footer">
+
+<button
+class="btn btn-eus"
+onclick="crearPaciente()"
+>
+
+Guardar Paciente
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script
+src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+></script>
+<div
+class="modal fade"
+id="modalSuccess"
+tabindex="-1"
+>
+
+<div class="modal-dialog modal-dialog-centered">
+
+<div class="modal-content success-modal">
+
+<div class="modal-body text-center p-5">
+
+<h2 class="mb-3">
+Paciente Registrado Correctamente
+</h2>
+
+<p>
+El expediente clínico ha sido creado correctamente.
+</p>
+
+<button
+class="btn btn-eus mt-3"
+onclick="abrirExpedienteNuevo()"
+>
+
+Abrir Expediente
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<script src="js/pacientes.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Expediente Clínico</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="css/styles.css">
+
+
+<style>
+
+body{
+    background:#f5f1eb;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.book-container{
+    width:95%;
+    margin:auto;
+    margin-top:30px;
+}
+
+.book{
+    display:flex;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    min-height:85vh;
+}
+
+.left-page{
+    width:40%;
+    background:linear-gradient(180deg,#5b0f1d,#7a1c32);
+    color:white;
+    padding:40px;
+}
+
+.right-page{
+    width:60%;
+    padding:40px;
+    background:#fffdfb;
+    overflow-y:auto;
+}
+
+.book-divider{
+    width:10px;
+    background:linear-gradient(to bottom,#d4af37,#f5deb3,#d4af37);
+}
+
+.patient-photo{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:#fff;
+    margin:auto;
+    margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:50px;
+    color:#7a1c32;
+}
+
+.patient-name{
+    font-size:30px;
+    font-weight:bold;
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.info-box{
+    background:rgba(255,255,255,0.12);
+    border-radius:15px;
+    padding:18px;
+    margin-bottom:18px;
+}
+
+.info-title{
+    font-weight:bold;
+    color:#f7d774;
+    margin-bottom:8px;
+}
+
+.section-title{
+    color:#7a1c32;
+    font-weight:bold;
+    margin-bottom:25px;
+    border-bottom:3px solid #d4af37;
+    padding-bottom:10px;
+}
+
+.consulta-card{
+    background:#fff;
+    border-left:8px solid #7a1c32;
+    border-radius:15px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+.consulta-date{
+    color:#7a1c32;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.consulta-label{
+    color:#a57c00;
+    font-weight:bold;
+}
+
+.header-eus{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.logo-eus{
+    font-size:28px;
+    font-weight:bold;
+    color:#7a1c32;
+}
+
+.tag-cardio{
+    background:#7a1c32;
+    color:white;
+    padding:8px 18px;
+    border-radius:50px;
+    font-size:14px;
+}
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#7a1c32;
+    border-radius:10px;
+}
+.toast-eus{
+
+    position:fixed;
+
+    top:30px;
+
+    right:30px;
+
+    background:linear-gradient(
+        135deg,
+        #7a1c32,
+        #a52a4d
+    );
+
+    color:white;
+
+    padding:18px 28px;
+
+    border-radius:15px;
+
+    font-weight:bold;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+
+    opacity:0;
+
+    transform:translateY(-20px);
+
+    transition:0.5s;
+
+    z-index:9999;
+
+    border:2px solid #d4af37;
+}
+
+.toast-eus.mostrar{
+
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="book-container">
+
+<div class="book">
+
+<div class="left-page">
+
+<div class="patient-photo">
+🫀
+</div>
+
+<div id="nombrePaciente" class="patient-name">
+Paciente
+</div>
+
+<div class="info-box">
+<div class="info-title">
+Sexo
+</div>
+<div id="sexoPaciente"></div>
+</div>
+
+<div class="info-box">
+<div class="info-title">
+Tipo de Sangre
+</div>
+<div id="sangrePaciente"></div>
+</div>
+
+<div class="info-box">
+<div class="info-title">
+Teléfono
+</div>
+<div id="telefonoPaciente"></div>
+</div>
+
+<div class="info-box">
+<div class="info-title">
+Especialidad
+</div>
+<div>
+Cardiología
+</div>
+</div>
+
+<div class="info-box">
+<div class="info-title">
+Estado Clínico
+</div>
+<div class="info-box">
+
+<div class="info-title">
+Alergias
+</div>
+
+<div id="alergiasPaciente">
+Sin registros
+</div>
+
+</div>
+
+<div class="info-box">
+
+<div class="info-title">
+Antecedentes Familiares
+</div>
+
+<div id="antecedentesPaciente">
+Sin registros
+</div>
+
+</div>
+<div>
+Monitoreo Cardiovascular
+</div>
+</div>
+
+</div>
+
+<div class="book-divider"></div>
+
+<div class="right-page">
+
+<div class="header-eus">
+
+<div class="logo-eus">
+EUS-MX CardioCare
+</div>
+
+<div class="tag-cardio">
+Expediente Clínico
+</div>
+
+</div>
+
+<h2 class="section-title">
+Consultas Médicas
+</h2>
+<button
+class="btn btn-eus mb-4"
+data-bs-toggle="modal"
+data-bs-target="#modalConsulta"
+>
+
++ Nueva Consulta
+
+</button>
+
+<div id="consultas"></div>
+
+</div>
+
+</div>
+
+</div>
+<div
+class="modal fade"
+id="modalConsulta"
+tabindex="-1"
+>
+
+<div class="modal-dialog modal-lg">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5 class="modal-title">
+Nueva Consulta Médica
+</h5>
+
+<button
+type="button"
+class="btn-close"
+data-bs-dismiss="modal"
+></button>
+
+</div>
+
+<div class="modal-body">
+
+<textarea
+id="motivoConsulta"
+class="form-control mb-3"
+placeholder="Motivo consulta"
+></textarea>
+
+<textarea
+id="diagnosticoConsulta"
+class="form-control mb-3"
+placeholder="Diagnóstico"
+></textarea>
+
+<textarea
+id="planConsulta"
+class="form-control"
+placeholder="Plan clínico"
+></textarea>
+
+</div>
+
+<div class="modal-footer">
+
+<button
+class="btn btn-eus"
+onclick="guardarConsulta()"
+>
+
+Guardar Consulta
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script
+src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+></script>
+<script src="js/expediente.js"></script>
+
+</body>
+</html>
